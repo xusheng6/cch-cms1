@@ -5,6 +5,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 enum {
     INF = CCH_CMS1_SEARCH_POS_INFINITY,
@@ -103,7 +106,14 @@ static void cms1_include_hint(CchMoveList *moves,CchMove hint){
 static bool use_modern_search=false;
 void cch_set_modern_mode(bool enabled){use_modern_search=enabled;}
 bool cch_modern_mode(void){return use_modern_search;}
-static uint64_t now_ms(void){struct timespec t;timespec_get(&t,TIME_UTC);return (uint64_t)t.tv_sec*1000+(uint64_t)t.tv_nsec/1000000;}
+static uint64_t now_ms(void){
+#ifdef _WIN32
+    return (uint64_t)GetTickCount64();
+#else
+    struct timespec t;timespec_get(&t,TIME_UTC);
+    return (uint64_t)t.tv_sec*1000+(uint64_t)t.tv_nsec/1000000;
+#endif
+}
 static bool search_should_stop(SearchContext *ctx){
     if(ctx->external_stop&&atomic_load(ctx->external_stop)){ctx->stopped=true;return true;}
     if(ctx->deadline_ms&&now_ms()>=ctx->deadline_ms){ctx->stopped=true;return true;}
