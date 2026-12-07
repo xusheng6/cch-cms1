@@ -9,6 +9,7 @@ import os
 import json
 import re
 import subprocess
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -75,7 +76,7 @@ def compare_trace(trace: dict, label: str, engine: Path,
     completed = subprocess.run(
         [str(engine.resolve())],
         input=f"{position_command}\ngo depth {depth}\nquit\n",
-        text=True, capture_output=True, check=True, cwd="/tmp", env=environment,
+        text=True, capture_output=True, check=True, cwd=tempfile.gettempdir(), env=environment,
         timeout=120)
     move_match = re.search(r"^bestmove (\S+)$", completed.stdout, re.MULTILINE)
     info_match = re.search(r"^info depth (\d+) score cp (-?\d+) nodes (\d+)(?: pv(?: [a-i][0-9][a-i][0-9])*)?$",
