@@ -44,10 +44,6 @@ jobs:
       - name: Check public tree and history
         if: runner.os != 'Windows'
         run: python3 tools/check_public_tree.py --history
-      - name: Check public tree and history (Windows)
-        if: runner.os == 'Windows'
-        shell: msys2 {0}
-        run: python tools/check_public_tree.py --history
       - name: Build and test
         if: runner.os != 'Windows'
         run: |
