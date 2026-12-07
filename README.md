@@ -14,8 +14,9 @@ Read [NOTICE.md](NOTICE.md) for attribution and license scope.
 
 ## Build
 
-Requires a C11 compiler, CMake 3.16+, and POSIX threads. macOS and Linux are
-supported by the build workflow; native Windows support is not claimed.
+Requires a C11 compiler and CMake 3.16+. The build workflow tests Linux x86-64,
+macOS arm64, and Windows x86-64 (MinGW-w64). Release archives contain the
+preservation engine executable for each platform.
 
 ```sh
 git clone https://github.com/xusheng6/cch-cms1.git
